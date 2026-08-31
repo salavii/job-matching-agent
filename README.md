@@ -37,6 +37,14 @@ A local 8B model scored a Gartner "AI Strategy" analyst role 100/100 and a
 that, and it is the most load-bearing engineering decision in the project — see
 [Scoring gates](#scoring-gates).
 
+**Two bugs that raised no error and produced no wrong-*looking* output.** The ranked report
+sorted by `date_found` instead of `score` — the list rendered perfectly and was simply ordered
+wrong. And one Himalayas posting arrived twice, once under a stale placeholder company name and
+once under the real one, producing two dedup keys and two entries for a single job, **scored 75
+and 90**. Fixing the dedup exposed the second-order finding: the same posting scoring 75 and 90
+on two passes is a measurement of the local 8B model's run-to-run inconsistency, and it is
+recorded in the code rather than quietly averaged away.
+
 **Nothing here ever submits an application.** Every flag, cap, and
 report stops at "here's what I found, ranked, with a link." See [Applying stays
 manual](#applying-stays-manual) for why that's a permanent design decision, not a
